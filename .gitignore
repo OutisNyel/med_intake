@@ -3,3 +3,7 @@
 
 # OS Cfg
 desktop.ini
+
+# Env
+.env
+.venv/
