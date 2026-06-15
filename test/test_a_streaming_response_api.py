@@ -30,7 +30,7 @@ async def foo():
 
             delta = chunk.choices[0].delta
             content = delta.content or ""
-            reasoning = (delta.model_extra or {}).get("reasoning", "") or ""
+            reasoning = (delta.model_extra or {}).get("reasoning") or ""
             yield content, reasoning
 
     except Exception as e:

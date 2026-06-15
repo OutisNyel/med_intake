@@ -1,8 +1,7 @@
 import asyncio
 import time
 from abc import ABC, abstractmethod
-from typing import Any, List, Dict, Iterable, AsyncIterable
-
+from typing import Any, List, Dict, Iterable, AsyncIterable, Optional
 
 from .llm_response import StreamStats
 from .exceptions import LLMException
@@ -25,6 +24,7 @@ class BaseLLMAdapter(ABC):
         self.model = model
         self._client = None
         self._async_client = None
+        self.last_stats: Optional[StreamStats] = None
 
     @abstractmethod
     def create_client(self) -> Any:

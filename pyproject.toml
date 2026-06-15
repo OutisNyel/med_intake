@@ -5,5 +5,7 @@ description = "An agent-driven pre-visit medical record collection system."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "dotenv>=0.9.9",
+    "openai>=2.41.1",
     "openrouter>=0.9.1",
 ]
