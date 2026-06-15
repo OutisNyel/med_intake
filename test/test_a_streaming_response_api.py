@@ -1,9 +1,11 @@
 import asyncio
 import os
+import sys
 from dotenv import load_dotenv
 from openai import AsyncOpenAI
 
 load_dotenv()
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 async def foo():
     aclient = AsyncOpenAI(
@@ -23,17 +25,32 @@ async def foo():
         )
 
         async for chunk in response:
-            yield chunk
+            if not chunk.choices:
+                continue
+
+            delta = chunk.choices[0].delta
+            content = delta.content or ""
+            reasoning = (delta.model_extra or {}).get("reasoning") or ""
+            yield content, reasoning
 
     except Exception as e:
         raise e
 
 async def main():
-    chunk_list = []
-    async for chunk in foo():
-        chunk_list.append(chunk)
+    content_parts = []
+    reasoning_parts = []
 
-    print(f"received {len(chunk_list)} chunks")
+    async for content_chunk, reasoning_chunk in foo():
+        content_parts.append(content_chunk)
+        reasoning_parts.append(reasoning_chunk)
+
+    content = "".join(content_parts)
+    reasoning = "".join(reasoning_parts)
+
+    print("reasoning\n---\n")
+    print(reasoning)
+    print("content\n---\n")
+    print(content)
 
 if __name__ == '__main__':
     asyncio.run(main())
