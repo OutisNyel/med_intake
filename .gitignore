@@ -7,3 +7,7 @@ desktop.ini
 # Env
 .env
 .venv/
+
+# Python
+__pycache__/
+*.py[cod]
